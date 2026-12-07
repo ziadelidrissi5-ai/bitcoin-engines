@@ -259,14 +259,14 @@ $("#ds-curve").addEventListener("click", async () => {
   const qs = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45];
   const xs = [], ys = [], st = [];
   $("#ds-plot-curve").hidden = false;
-  const draw = () => Plotly.react("ds-plot-curve", [{ x: xs, y: ys, text: st, mode: "lines+markers", line: { color: C.blue, width: 2 }, marker: { size: 8 },
+  const draw = () => Plotly.react("ds-plot-curve", [{ x: [...xs], y: [...ys], text: [...st], mode: "lines+markers", line: { color: C.blue, width: 2 }, marker: { size: 8 },
     hovertemplate: "q = %{x}<br>v* ≈ %{y:.7g}<br>%{text}<extra></extra>" }],
   baseLayout({ xaxis: { title: "q", gridcolor: C.grid, range: [0.03, 0.47] }, yaxis: { title: `v* (block rewards), z = ${p.z}`, type: "log", gridcolor: C.grid } }), PLOT_CFG);
   try {
     for (const q of qs) {
       $("#ds-curve").textContent = `Computing q = ${q}…`;
       const m = await run("ds", { ...p, q, time_limit: Math.min(p.time_limit, 30) });
-      if (m.result.error) break;
+      if (m.result.error) { $("#ds-err").textContent = `q = ${q}: ${m.result.error}`; break; }
       xs.push(q); ys.push(m.result.v_n); st.push(m.result.status === "complete" ? `β = ${fexp(m.result.beta)}` : "INCOMPLETE"); draw();
     }
   } catch (e) { $("#ds-err").textContent = errText(e); }

@@ -105,7 +105,7 @@ def main():
     lines.append("#let tab_ds_stab = " + table(
         ["q", "z", "$delta$", "$n$", "$v_n$", "$beta$", "$v_n slash v^*_\"réf\" - 1$", "ind.", "ms",
          "ind. (1e-9)", "écart (1e-9)"], rows))
-    rc = pd.read_csv(R / "ds_rounding_check.csv")
+    rc = pd.read_csv(R / "ds_rounding_check.csv", dtype={"v_n_mp50_str": str})
     rows = [[f"{r.q:.2f}", int(r.z), int(r.n), f"{r.v_n_float64:.16g}", r.v_n_mp50_str[:19], e(r.rel_rounding_error)]
             for r in rc.itertuples()]
     lines.append("#let tab_ds_round = " + table(
@@ -117,6 +117,7 @@ def main():
     rows = [["1/3" if abs(r.alpha - 1 / 3) < 1e-9 else f"{r.alpha:g}", f"{r.paper_sm1:.5f}", f"{r.sm1_closed_form:.5f}",
              f"{r.paper_opt:.5f}", f"{r.rho_hat:.5f}", f"{r.paper_upper:.5f}", f"{r.upper_bound_paper_formula:.5f}",
              f"{r.upper_bound:.5f}", f"{r.time_s:.0f}"] for r in d.itertuples()]
+    lines.append(f'#let overpay_maxdiff = "{(d.upper_bound - d.upper_bound_paper_formula).abs().max():.1e}"')
     lines.append("#let tab_sm_repro = " + table(
         ["α", "SM1 [2]", "SM1 (formule)", "ε-OPT [2]", "$hat(rho)$ (nous)", "borne sup. [2]",
          "borne (éq. papier)", "borne (corrigée)", "s"], rows))
@@ -128,7 +129,7 @@ def main():
         width = r.upper_bound - r.lower_bound
         gain = r.rho_hat - r.alpha
         verdict = "gain visible" if gain > width else ("non significatif" if gain > 1e-9 else "honnête optimal")
-        rows.append([f"{r.alpha:.2f}", f"{r.gamma:g}", f"{r.rho_hat:.5f}", f"{gain:+.5f}", f"{r.sm1:.5f}",
+        rows.append([f"{r.alpha:.2f}", f"{r.gamma:g}", f"{r.rho_hat:.5f}", ("0" if abs(gain) < 1e-12 else f"{gain:+.5f}"), f"{r.sm1:.5f}",
                      f"[{r.lower_bound:.5f}, {r.upper_bound:.5f}]", verdict, int(r.states_recurrent), f"{r.time_s:.1f}"])
     lines.append("#let tab_sm_explo = " + table(
         ["α", "γ", "$hat(rho)$", "$hat(rho) - alpha$", "SM1", "encadrement de l'optimum", "lecture", "états", "s"], rows))

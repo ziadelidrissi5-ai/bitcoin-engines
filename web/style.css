@@ -134,3 +134,4 @@ table.policy td.empty .cell { background: #fafbfc; }
 .prose { max-width: 880px; }
 .prose p, .prose li { color: var(--ink); font-size: 14px; }
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 12px; padding-bottom: 24px; }
+@media (max-width: 640px) { .top { position: static; } .brand-sub { display: none; } }

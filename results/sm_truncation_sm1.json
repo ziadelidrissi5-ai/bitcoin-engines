@@ -2,8 +2,8 @@
  "metadata": {
   "script": "sm_experiments.sm1_truncation",
   "engine_version": "1.0.0",
-  "git_commit": "unknown",
-  "date_utc": "2026-12-07T14:52:13Z",
+  "git_commit": "4ebe810",
+  "date_utc": "2026-12-07T15:00:39Z",
   "python": "3.11.5",
   "numpy": "2.4.6",
   "scipy": "1.17.1",
