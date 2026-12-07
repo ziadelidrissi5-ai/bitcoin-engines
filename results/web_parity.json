@@ -1,0 +1,382 @@
+{
+ "metadata": {
+  "script": "check_web_parity",
+  "engine_version": "1.0.0",
+  "git_commit": "unknown",
+  "date_utc": "2026-12-07T14:50:54Z",
+  "python": "3.11.5",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "machine": "Darwin arm64",
+  "settings": {
+   "files": [
+    "web_double_spend_q0.1_z1.json",
+    "web_double_spend_q0.4_z6.json",
+    "web_selfish_mining_a0.3333333333_g0_L40.json",
+    "web_selfish_mining_a0.35_g0.5_L30.json"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "file": "web_double_spend_q0.1_z1.json",
+   "engine": "double_spend",
+   "field": "v_n",
+   "web": 4.2631578947368425,
+   "local": 4.2631578947368425,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.1_z1.json",
+   "engine": "double_spend",
+   "field": "v_lower",
+   "web": 4.2631578738930935,
+   "local": 4.2631578738930935,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.1_z1.json",
+   "engine": "double_spend",
+   "field": "beta",
+   "web": 4.88927454021998e-09,
+   "local": 4.88927454021998e-09,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.1_z1.json",
+   "engine": "double_spend",
+   "field": "n_final",
+   "web": 48,
+   "local": 48,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.1_z1.json",
+   "engine": "double_spend",
+   "field": "inductions_total",
+   "web": 5,
+   "local": 5,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.1_z1.json",
+   "engine": "double_spend",
+   "field": "P",
+   "web": 0.019000000000000003,
+   "local": 0.019000000000000003,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.1_z1.json",
+   "engine": "double_spend",
+   "field": "L",
+   "web": 0.08100000000000002,
+   "local": 0.08100000000000002,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.1_z1.json",
+   "engine": "double_spend",
+   "field": "status",
+   "web": "complete",
+   "local": "complete",
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.4_z6.json",
+   "engine": "double_spend",
+   "field": "v_n",
+   "web": 5.693999152320773,
+   "local": 5.693999152320773,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.4_z6.json",
+   "engine": "double_spend",
+   "field": "v_lower",
+   "web": 5.693999125182309,
+   "local": 5.693999125182309,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.4_z6.json",
+   "engine": "double_spend",
+   "field": "beta",
+   "web": 4.766151662952011e-09,
+   "local": 4.766151662952011e-09,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.4_z6.json",
+   "engine": "double_spend",
+   "field": "n_final",
+   "web": 1408,
+   "local": 1408,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.4_z6.json",
+   "engine": "double_spend",
+   "field": "inductions_total",
+   "web": 13,
+   "local": 13,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.4_z6.json",
+   "engine": "double_spend",
+   "field": "P",
+   "web": 0.1467672163844795,
+   "local": 0.1467672163844795,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.4_z6.json",
+   "engine": "double_spend",
+   "field": "L",
+   "web": 0.8356924056817058,
+   "local": 0.8356924056817058,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_double_spend_q0.4_z6.json",
+   "engine": "double_spend",
+   "field": "status",
+   "web": "complete",
+   "local": "complete",
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.3333333333_g0_L40.json",
+   "engine": "selfish_mining",
+   "field": "rho_hat",
+   "web": 0.3370441673099044,
+   "local": 0.3370441673099042,
+   "rel_diff": 4.940997941692606e-16,
+   "identical": false,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.3333333333_g0_L40.json",
+   "engine": "selfish_mining",
+   "field": "rho_bisect",
+   "web": 0.33704471588134766,
+   "local": 0.33704471588134766,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.3333333333_g0_L40.json",
+   "engine": "selfish_mining",
+   "field": "lower_bound",
+   "web": 0.33703471588134765,
+   "local": 0.33703471588134765,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.3333333333_g0_L40.json",
+   "engine": "selfish_mining",
+   "field": "upper_bound",
+   "web": 0.3371024053580045,
+   "local": 0.3371024053580045,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.3333333333_g0_L40.json",
+   "engine": "selfish_mining",
+   "field": "n_states_reachable",
+   "web": 3980,
+   "local": 3980,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.3333333333_g0_L40.json",
+   "engine": "selfish_mining",
+   "field": "n_states_recurrent",
+   "web": 1672,
+   "local": 1672,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.3333333333_g0_L40.json",
+   "engine": "selfish_mining",
+   "field": "bisection_steps",
+   "web": 20,
+   "local": 20,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.3333333333_g0_L40.json",
+   "engine": "selfish_mining",
+   "field": "solver_iterations",
+   "web": 4334,
+   "local": 4334,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.3333333333_g0_L40.json",
+   "engine": "selfish_mining",
+   "field": "status",
+   "web": "complete",
+   "local": "complete",
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.3333333333_g0_L40.json",
+   "engine": "selfish_mining",
+   "field": "policy (all recurrent states)",
+   "web": 1672,
+   "local": 1672,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.35_g0.5_L30.json",
+   "engine": "selfish_mining",
+   "field": "rho_hat",
+   "web": 0.4301764898534188,
+   "local": 0.4301764898534186,
+   "rel_diff": 3.87128208123413e-16,
+   "identical": false,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.35_g0.5_L30.json",
+   "engine": "selfish_mining",
+   "field": "rho_bisect",
+   "web": 0.4301767349243164,
+   "local": 0.4301767349243164,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.35_g0.5_L30.json",
+   "engine": "selfish_mining",
+   "field": "lower_bound",
+   "web": 0.4301667349243164,
+   "local": 0.4301667349243164,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.35_g0.5_L30.json",
+   "engine": "selfish_mining",
+   "field": "upper_bound",
+   "web": 0.4305224935829217,
+   "local": 0.4305224935829217,
+   "rel_diff": 0.0,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.35_g0.5_L30.json",
+   "engine": "selfish_mining",
+   "field": "n_states_reachable",
+   "web": 2235,
+   "local": 2235,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.35_g0.5_L30.json",
+   "engine": "selfish_mining",
+   "field": "n_states_recurrent",
+   "web": 941,
+   "local": 941,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.35_g0.5_L30.json",
+   "engine": "selfish_mining",
+   "field": "bisection_steps",
+   "web": 20,
+   "local": 20,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.35_g0.5_L30.json",
+   "engine": "selfish_mining",
+   "field": "solver_iterations",
+   "web": 3305,
+   "local": 3305,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.35_g0.5_L30.json",
+   "engine": "selfish_mining",
+   "field": "status",
+   "web": "complete",
+   "local": "complete",
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  },
+  {
+   "file": "web_selfish_mining_a0.35_g0.5_L30.json",
+   "engine": "selfish_mining",
+   "field": "policy (all recurrent states)",
+   "web": 941,
+   "local": 941,
+   "rel_diff": null,
+   "identical": true,
+   "ok": true
+  }
+ ]
+}

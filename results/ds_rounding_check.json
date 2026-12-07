@@ -1,0 +1,53 @@
+{
+ "metadata": {
+  "script": "ds_experiments.rounding",
+  "engine_version": "1.0.0",
+  "git_commit": "unknown",
+  "date_utc": "2026-12-07T14:44:59Z",
+  "python": "3.11.5",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "machine": "Darwin arm64",
+  "settings": {
+   "dps": 50
+  }
+ },
+ "rows": [
+  {
+   "q": 0.1,
+   "z": 1,
+   "n": 48,
+   "v_n_float64": 4.2631578947368425,
+   "v_n_mp50": 4.263157894736842,
+   "v_n_mp50_str": "4.26315789473684182847",
+   "rel_rounding_error": -1.2043647430875236e-16,
+   "inductions_float": 5,
+   "inductions_mp": 5,
+   "time_mp_s": 0.18103491608053446
+  },
+  {
+   "q": 0.3,
+   "z": 3,
+   "n": 128,
+   "v_n_float64": 4.980391364954163,
+   "v_n_mp50": 4.980391364954164,
+   "v_n_mp50_str": "4.98039136495416363184",
+   "rel_rounding_error": 2.2558584720552083e-16,
+   "inductions_float": 6,
+   "inductions_mp": 6,
+   "time_mp_s": 0.18585266591981053
+  },
+  {
+   "q": 0.4,
+   "z": 6,
+   "n": 176,
+   "v_n_float64": 5.693999153072034,
+   "v_n_mp50": 5.693999153072036,
+   "v_n_mp50_str": "5.69399915307203561802",
+   "rel_rounding_error": 2.9827293656692766e-16,
+   "inductions_float": 6,
+   "inductions_mp": 6,
+   "time_mp_s": 0.3566175000742078
+  }
+ ]
+}

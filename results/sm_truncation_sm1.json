@@ -1,0 +1,95 @@
+{
+ "metadata": {
+  "script": "sm_experiments.sm1_truncation",
+  "engine_version": "1.0.0",
+  "git_commit": "unknown",
+  "date_utc": "2026-12-07T14:52:13Z",
+  "python": "3.11.5",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "machine": "Darwin arm64",
+  "settings": {}
+ },
+ "rows": [
+  {
+   "alpha": 0.35,
+   "gamma": 0.5,
+   "Lmax": 40,
+   "sm1_truncated": 0.41483390050959124,
+   "sm1_closed_form": 0.41603404967903984,
+   "gap": -0.0012001491694486055
+  },
+  {
+   "alpha": 0.35,
+   "gamma": 0.5,
+   "Lmax": 80,
+   "sm1_truncated": 0.41601280730760754,
+   "sm1_closed_form": 0.41603404967903984,
+   "gap": -2.124237143230623e-05
+  },
+  {
+   "alpha": 0.35,
+   "gamma": 0.5,
+   "Lmax": 120,
+   "sm1_truncated": 0.41603363693511325,
+   "sm1_closed_form": 0.41603404967903984,
+   "gap": -4.1274392659218506e-07
+  },
+  {
+   "alpha": 0.35,
+   "gamma": 0.5,
+   "Lmax": 160,
+   "sm1_truncated": 0.4160340413046643,
+   "sm1_closed_form": 0.41603404967903984,
+   "gap": -8.37437552636544e-09
+  },
+  {
+   "alpha": 0.35,
+   "gamma": 0.5,
+   "Lmax": 200,
+   "sm1_truncated": 0.41603404950475686,
+   "sm1_closed_form": 0.41603404967903984,
+   "gap": -1.7428297693911077e-10
+  },
+  {
+   "alpha": 0.4,
+   "gamma": 0.0,
+   "Lmax": 40,
+   "sm1_truncated": 0.4657339520935862,
+   "sm1_closed_form": 0.4837209302325583,
+   "gap": -0.0179869781389721
+  },
+  {
+   "alpha": 0.4,
+   "gamma": 0.0,
+   "Lmax": 80,
+   "sm1_truncated": 0.4808608919299458,
+   "sm1_closed_form": 0.4837209302325583,
+   "gap": -0.0028600383026125
+  },
+  {
+   "alpha": 0.4,
+   "gamma": 0.0,
+   "Lmax": 120,
+   "sm1_truncated": 0.48323442284568735,
+   "sm1_closed_form": 0.4837209302325583,
+   "gap": -0.0004865073868709491
+  },
+  {
+   "alpha": 0.4,
+   "gamma": 0.0,
+   "Lmax": 160,
+   "sm1_truncated": 0.4836355126287616,
+   "sm1_closed_form": 0.4837209302325583,
+   "gap": -8.541760379671137e-05
+  },
+  {
+   "alpha": 0.4,
+   "gamma": 0.0,
+   "Lmax": 200,
+   "sm1_truncated": 0.4837056396724481,
+   "sm1_closed_form": 0.4837209302325583,
+   "gap": -1.5290560110181595e-05
+  }
+ ]
+}

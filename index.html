@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin Engines</title>
+<meta name="description" content="Two scientific calculators for Bitcoin: critical payment of a double spend (Grunspan & Pérez-Marco) and optimal selfish mining (Sapirshtein, Sompolinsky & Zohar). Python engines executed in the browser with Pyodide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230f2340%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="web/style.css">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">₿</span>
+      <div>
+        <div class="brand-title">Bitcoin Engines</div>
+        <div class="brand-sub">Double spend &amp; optimal selfish mining — scientific calculators</div>
+      </div>
+    </div>
+    <div class="runtime" id="runtime"><span class="dot loading"></span><span id="runtime-text">Starting…</span></div>
+  </div>
+  <nav class="wrap tabs" role="tablist">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="ds">1 · Double Spend Calculator</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sm">2 · Optimal Selfish Mining</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="about">About &amp; method</button>
+  </nav>
+</header>
+
+<main class="wrap">
+<!-- ============================== ENGINE 1 ============================== -->
+<section class="panel active" id="tab-ds" role="tabpanel">
+  <div class="grid">
+    <form class="card form" id="ds-form" novalidate>
+      <h2>Parameters</h2>
+      <p class="hint">Algorithm 1 of Grunspan &amp; Pérez-Marco (Zenodo v2): backward inductions + Dinkelbach + horizon doubling.</p>
+      <label>q <span class="dom">0 &lt; q &lt; 1/2</span>
+        <input name="q" type="number" step="any" value="0.3" required>
+        <small>Attacker's share of the hash rate (p = 1 − q).</small></label>
+      <label>z <span class="dom">integer ≥ 1</span>
+        <input name="z" type="number" step="1" value="3" required>
+        <small>Confirmations required by the merchant.</small></label>
+      <label>δ <span class="dom">δ &gt; 0</span>
+        <input name="delta" type="text" value="1e-6" required>
+        <small>Target relative accuracy of the truncation (stop when β ≤ δ).</small></label>
+      <label>B <span class="dom">optional, B &gt; 0, BTC</span>
+        <input name="B" type="text" value="3.125" placeholder="e.g. 3.125">
+        <small>Block reward used to convert v* into BTC. Leave empty to skip.</small></label>
+      <details><summary>Resource limits</summary>
+        <label>Time budget (s)<input name="time_limit" type="number" value="60" min="1"></label>
+        <label>Horizon cap n<sub>max</sub><input name="n_max" type="number" value="32768" min="44"></label>
+      </details>
+      <div class="presets">Examples:
+        <button type="button" data-ds="0.1,1">q=0.10, z=1</button>
+        <button type="button" data-ds="0.3,3">q=0.30, z=3</button>
+        <button type="button" data-ds="0.4,6">q=0.40, z=6</button>
+      </div>
+      <div class="err" id="ds-err" role="alert"></div>
+      <div class="actions">
+        <button class="primary" type="submit" id="ds-run">Compute v*</button>
+        <button class="ghost" type="button" id="ds-cancel" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <div class="results">
+      <div class="card status-card" id="ds-status">Enter parameters and press <b>Compute v*</b>. The example q = 0.3, z = 3 is pre-filled.</div>
+      <div class="card result" id="ds-result" hidden>
+        <div class="kpis">
+          <div class="kpi main"><div class="k">Critical payment v<sub>n</sub> = 1/θ</div><div class="v" id="ds-v"></div><div class="u">block rewards</div></div>
+          <div class="kpi"><div class="k">Truncation bracket for v*</div><div class="v sm" id="ds-bracket"></div><div class="u">v<sub>n</sub>/(1+β) ≤ v* ≤ v<sub>n</sub></div></div>
+          <div class="kpi"><div class="k">In BTC</div><div class="v sm" id="ds-btc"></div><div class="u" id="ds-btc-u"></div></div>
+        </div>
+        <div class="badge-row" id="ds-badges"></div>
+        <table class="diag" id="ds-diag"></table>
+        <p class="note" id="ds-note"></p>
+        <div class="actions">
+          <button class="ghost" id="ds-json">Export JSON</button>
+          <button class="ghost" id="ds-csv">Export CSV</button>
+        </div>
+      </div>
+      <div class="card" id="ds-charts" hidden>
+        <h3>Dinkelbach iterations over the horizons</h3>
+        <div id="ds-plot-steps" class="plot"></div>
+        <h3>Optimal truncated strategy at θ = 1/v<sub>n</sub> (a + h ≤ 40)</h3>
+        <div id="ds-plot-strategy" class="plot tall"></div>
+      </div>
+      <div class="card">
+        <h3>v* as a function of q</h3>
+        <p class="hint">Runs the engine for q = 0.05, 0.10, …, 0.45 with the z and δ of the form (one full Algorithm 1 per point).</p>
+        <div class="actions"><button class="ghost" id="ds-curve">Plot v*(q) for this z</button></div>
+        <div id="ds-plot-curve" class="plot" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ENGINE 2 ============================== -->
+<section class="panel" id="tab-sm" role="tabpanel">
+  <div class="grid">
+    <form class="card form" id="sm-form" novalidate>
+      <h2>Parameters</h2>
+      <p class="hint">Algorithm 1 of Sapirshtein, Sompolinsky &amp; Zohar: bisection on ρ, truncated average-reward MDPs, over-paying MDP for the upper bound.</p>
+      <label>α <span class="dom">0 &lt; α &lt; 1/2</span>
+        <input name="alpha" type="number" step="any" value="0.35" required>
+        <small>Hash-rate share of the strategic miner.</small></label>
+      <label>γ <span class="dom">0 ≤ γ ≤ 1</span>
+        <input name="gamma" type="number" step="any" value="0.5" required>
+        <small>Fraction of honest hash power mining on the attacker's branch during a tie (match).</small></label>
+      <label>L<sub>max</sub> = T <span class="dom">integer ≥ 3</span>
+        <input name="Lmax" type="number" step="1" value="30" required>
+        <small>Truncation: at max(a, h) = T only <i>adopt</i> is allowed. States ≈ 3(T+1)²; cost grows ~T³.</small></label>
+      <label>ε <span class="dom">0 &lt; ε &lt; 8α</span>
+        <input name="eps" type="text" value="1e-5" required>
+        <small>Bisection / solver tolerance of Algorithm 1 (values solved to ε/8).</small></label>
+      <details><summary>Advanced</summary>
+        <label>ε′ (upper-bound solve)<input name="eps_up" type="text" value="1e-5"></label>
+        <label>Over-paying reward
+          <select name="variant"><option value="corrected" selected>corrected (default, see About)</option><option value="paper">as printed in the paper</option></select></label>
+        <label>Time budget (s)<input name="time_limit" type="number" value="120" min="1"></label>
+      </details>
+      <div class="presets">Examples:
+        <button type="button" data-sm="0.35,0.5,30">α=.35, γ=.5</button>
+        <button type="button" data-sm="0.3333333333,0,40">α=1/3, γ=0</button>
+        <button type="button" data-sm="0.4,1,30">α=.40, γ=1</button>
+      </div>
+      <div class="err" id="sm-err" role="alert"></div>
+      <div class="actions">
+        <button class="primary" type="submit" id="sm-run">Compute optimal policy</button>
+        <button class="ghost" type="button" id="sm-cancel" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <div class="results">
+      <div class="card status-card" id="sm-status">Enter parameters and press <b>Compute optimal policy</b>. α = 0.35, γ = 0.5, L<sub>max</sub> = 30 is pre-filled (a few seconds).</div>
+      <div class="card result" id="sm-result" hidden>
+        <div class="kpis">
+          <div class="kpi main"><div class="k">Relative revenue ρ̂</div><div class="v" id="sm-rho"></div><div class="u">share of accepted blocks (unitless)</div></div>
+          <div class="kpi"><div class="k">Honest mining α</div><div class="v sm" id="sm-alpha"></div><div class="u" id="sm-gain"></div></div>
+          <div class="kpi"><div class="k">Bounds on the optimum</div><div class="v sm" id="sm-bounds"></div><div class="u">lower (ρ − ε) · upper (ρ′ + 2(u + ε′))</div></div>
+        </div>
+        <div class="badge-row" id="sm-badges"></div>
+        <div id="sm-plot-cmp" class="plot short"></div>
+        <table class="diag" id="sm-diag"></table>
+        <p class="note" id="sm-note"></p>
+        <div class="actions">
+          <button class="ghost" id="sm-json">Export JSON (result + policy)</button>
+          <button class="ghost" id="sm-csv">Export policy CSV</button>
+        </div>
+      </div>
+      <div class="card" id="sm-policy-card" hidden>
+        <h3>Policy map</h3>
+        <p class="hint">Row a = attacker branch, column h = honest branch. Three letters per cell: action when fork = irrelevant / relevant / active. <b>a</b> adopt · <b>o</b> override · <b>m</b> match · <b>w</b> wait · <b>*</b> unreachable under this policy. States with a, h ≤ 14 are shown; the export contains every recurrent state.</p>
+        <div class="legend"><span class="sw adopt"></span>adopt<span class="sw override"></span>override<span class="sw match"></span>match<span class="sw wait"></span>wait</div>
+        <div class="table-scroll"><table class="policy" id="sm-policy"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section class="panel" id="tab-about" role="tabpanel">
+  <div class="card prose">
+    <h2>What runs here</h2>
+    <p>Both calculators execute the Python modules <code>engines/double_spend.py</code> and <code>engines/selfish_mining.py</code> from the GitHub repository, unchanged, inside <a href="https://pyodide.org">Pyodide</a> (CPython compiled to WebAssembly) in a Web Worker. No server is involved, nothing is sent anywhere, and the results are the ones the local test-suite checks.</p>
+    <h3>Engine 1 — critical payment of a double spend</h3>
+    <p>Game HT4(η): states (a, h), actions <i>Toss</i> (to (a+1,h) w.p. q, (a,h+1) w.p. p), <i>Crush</i> (only if a &gt; h ≥ z, reward 1) and <i>Abandon</i> (reward −ηa). F<sub>n</sub>(η) is the best gain P − ηL of strategies truncated at a + h = n whose first action is Toss. Each Dinkelbach step is one backward induction at θ (ties Toss/Abandon → Toss) followed by θ ← P/L; the inner loop stops when θ ≤ (1 + 10⁻¹⁵) θ′. The horizon starts at 4z + 20 and doubles, keeping θ, until β = (1 + nθ)ε<sub>n</sub>/(q(p − q)θ) ≤ δ with ε<sub>n</sub> = (q/p)<sup>1/2</sup>(4pq)<sup>n/2</sup>.</p>
+    <p><b>Precision.</b> In exact arithmetic v<sub>n</sub>/(1+β) ≤ v* ≤ v<sub>n</sub>. Rounding is not controlled (IEEE double); our 50-digit check at the final horizon shows relative rounding errors of order 10⁻¹⁶ on the reference cases, far below the δ that can be requested meaningfully (we advise δ ≥ 10⁻¹²). A run stopped by the time budget or the horizon cap is reported <i>incomplete</i>: the bracket is still valid, just wider than δ.</p>
+    <h3>Engine 2 — optimal selfish mining</h3>
+    <p>MDP of Sapirshtein et al.: states (a, h, fork) with fork ∈ {irrelevant, relevant, active}; actions adopt, override (a &gt; h), match (fork = relevant, a ≥ h), wait. The objective is the ratio of long-run attacker accepted blocks to all accepted blocks. For a guess ρ, the reward (1 − ρ)·r<sub>attacker</sub> − ρ·r<sub>honest</sub> gives a standard average-reward MDP whose optimal value is decreasing in ρ and vanishes at the optimal revenue; a bisection finds it. Truncation at max(a, h) = L<sub>max</sub> (adopt only) gives a lower bound; an over-paying MDP that rewards the truncating states with a closed-form upper estimate gives an upper bound.</p>
+    <p><b>Solver.</b> Relative value iteration with an aperiodicity transform (τ = 0.9), stopped when the span of Th − h is below the tolerance: then the optimal gain lies between min and max of Th − h. The returned revenue ρ̂ is the <i>exact</i> revenue of the computed policy, obtained as a ratio of stationary reward rates (sparse linear solve), so ρ̂ is achievable in the untruncated model.</p>
+    <p><b>Correction of the over-paying reward.</b> For truncating states with h &gt; a, the paper uses (h − a)/(1 − 2α) for the expected meeting point a₀ on the diagonal. Conditioning a random walk with drift towards the honest side on returning to the diagonal gives a₀ = a + (h − a)(1 − α)/(1 − 2α) ≥ h, which is larger; we use it by default so the bonus is a genuine over-payment. Both variants are selectable; on the reproduced cases they differ by less than 3·10⁻⁴ on the upper bound.</p>
+    <h3>Differences between the two problems</h3>
+    <p>Engine 1 studies a <b>single</b> attack against one payment of value v, compared with honest mining via Wald's identity; its parameters are q, z and the payment, and its output is a threshold on v. Engine 2 studies a <b>permanent</b> strategy, without any payment, whose objective is the long-run share of the blocks; its parameters are α and the network parameter γ, and its output is a policy and a revenue. Difficulty adjustment is ignored in both models.</p>
+    <h3>References</h3>
+    <ol>
+      <li>C. Grunspan, R. Pérez-Marco. <i>Computing the critical payment of a double spend in a few backward inductions.</i> Zenodo v2, 2026. doi:10.5281/zenodo.24507474.</li>
+      <li>A. Sapirshtein, Y. Sompolinsky, A. Zohar. <i>Optimal Selfish Mining Strategies in Bitcoin.</i> FC 2016, arXiv:1507.06183.</li>
+      <li>R. Bar-Zur, I. Eyal, A. Tamar. <i>Efficient MDP Analysis for Selfish-Mining in Blockchains.</i> AFT 2020.</li>
+    </ol>
+    <p id="about-versions" class="hint"></p>
+  </div>
+</section>
+</main>
+<footer class="wrap foot">
+  <span>Code: <a href="https://github.com/ziadelidrissi5-ai/bitcoin-engines">github.com/ziadelidrissi5-ai/bitcoin-engines</a></span>
+  <span>Majeure FinTech · scientific programming project · Ziad El Idrissi</span>
+</footer>
+<script src="web/app.js"></script>
+</body>
+</html>

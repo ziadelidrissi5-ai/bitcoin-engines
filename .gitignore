@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+results/sm_run.log
+.env*
+*.pem
+*.key
